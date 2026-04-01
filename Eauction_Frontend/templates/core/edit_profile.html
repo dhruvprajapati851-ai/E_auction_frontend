@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+body{
+background:#f4f6f9;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+.edit-container{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:80vh;
+}
+
+.edit-card{
+background:white;
+padding:40px;
+width:420px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.edit-title{
+text-align:center;
+font-size:24px;
+margin-bottom:25px;
+font-weight:bold;
+}
+
+.form-group{
+margin-bottom:20px;
+}
+
+.form-group label{
+display:block;
+margin-bottom:6px;
+font-weight:500;
+}
+
+.form-group input{
+width:100%;
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+.form-group input:focus{
+outline:none;
+border-color:#4CAF50;
+}
+
+.button-group{
+margin-top:20px;
+display:flex;
+justify-content:space-between;
+}
+
+.update-btn{
+background:#4CAF50;
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.cancel-btn{
+background:#e74c3c;
+color:white;
+padding:10px 18px;
+border-radius:6px;
+text-decoration:none;
+}
+
+</style>
+
+<div class="edit-container">
+
+<div class="edit-card">
+
+<div class="edit-title">
+Edit Profile
+</div>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="form-group">
+<label>Username</label>
+<input type="text" name="username" value="{{ request.user.username }}" required>
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" name="email" value="{{ request.user.email }}" required>
+</div>
+
+<div class="button-group">
+
+<button type="submit" class="update-btn">
+Update Profile
+</button>
+
+<a href="{% url 'profile' %}" class="cancel-btn">
+Cancel
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

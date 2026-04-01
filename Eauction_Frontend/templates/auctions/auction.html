@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Auctions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .add-btn {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 12px 20px;
+            background: #007BFF;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .add-btn:hover {
+            background: #0056b3;
+        }
+
+        .auction-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .auction-card img {
+            max-width: 200px;
+            border-radius: 8px;
+        }
+
+        .auction-details {
+            flex: 1;
+        }
+
+        .auction-details h3 {
+            margin-top: 0;
+            color: #007BFF;
+        }
+
+        .auction-details p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        form.bid-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        form.bid-form input[type="number"] {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        form.bid-form button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            background: #28a745;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        form.bid-form button:hover {
+            background: #1e7e34;
+        }
+
+        .delete-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background: #dc3545;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .delete-btn:hover {
+            background: #a71d2a;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #eee;
+            margin: 25px 0;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px){
+            .auction-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .auction-card img {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Auctions</h1>
+    <form method="GET">
+</form>
+    <a class="add-btn" href="/auction/add-auction/">Add Auction</a>
+
+    {% for auction in auctions %}
+    <div class="auction-card">
+        {% if auction.image %}
+        <img src="{{ auction.image.url }}" alt="{{ auction.title }}">
+        {% endif %}
+        <div class="auction-details">
+            <h3>{{ auction.title }}</h3>
+            <p>{{ auction.description }}</p>
+            <p><strong>Starting Bid:</strong> {{ auction.starting_bid }}</p>
+
+            <form class="bid-form" method="POST" action="/auction/bid/{{ auction.id }}/">
+                {% csrf_token %}
+                <input type="number" name="amount" placeholder="Your Bid" required>
+                <button type="submit">Bid</button>
+            </form>
+
+            {% if request.user == auction.owner %}
+                <a class="delete-btn" href="/auction/delete/{{ auction.id }}/">Delete</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

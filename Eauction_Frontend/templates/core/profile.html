@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+body{
+background:#f4f6f9;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+.profile-wrapper{
+max-width:1000px;
+margin:40px auto;
+display:grid;
+grid-template-columns:300px 1fr;
+gap:30px;
+}
+
+/* LEFT PROFILE CARD */
+
+.profile-card{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+text-align:center;
+}
+
+.profile-img{
+width:120px;
+height:120px;
+border-radius:50%;
+border:4px solid #4CAF50;
+object-fit:cover;
+margin-bottom:15px;
+}
+
+.profile-name{
+font-size:22px;
+font-weight:bold;
+}
+
+.profile-role{
+color:gray;
+margin-bottom:20px;
+}
+
+.profile-btn{
+display:block;
+padding:10px;
+margin:10px 0;
+border-radius:6px;
+text-decoration:none;
+color:white;
+font-size:14px;
+}
+
+.edit-btn{
+background:#4CAF50;
+}
+
+.logout-btn{
+background:#e74c3c;
+}
+
+/* RIGHT INFO SECTION */
+
+.profile-info{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.info-title{
+font-size:22px;
+margin-bottom:20px;
+}
+
+.info-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.info-box{
+background:#f8f9fb;
+padding:15px;
+border-radius:8px;
+}
+
+.info-box strong{
+display:block;
+color:#555;
+font-size:14px;
+}
+
+.info-box span{
+font-size:16px;
+font-weight:500;
+}
+
+/* STATS */
+
+.stats{
+margin-top:30px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.stat-box{
+background:#4CAF50;
+color:white;
+padding:20px;
+border-radius:10px;
+text-align:center;
+}
+
+.stat-box h3{
+margin:0;
+font-size:22px;
+}
+
+.stat-box p{
+margin:5px 0 0;
+font-size:14px;
+}
+
+</style>
+
+
+<div class="profile-wrapper">
+
+<!-- LEFT PROFILE -->
+<div class="profile-card">
+
+<img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="profile-img">
+
+<div class="profile-name">
+{{ request.user.username }}
+</div>
+
+<div class="profile-role">
+{{ request.user.role }}
+</div>
+
+<a href="{% url 'edit_profile' %}" class="profile-btn edit-btn">Edit Profile</a>
+
+<a href="{% url 'logout' %}" class="profile-btn logout-btn">Logout</a>
+
+</div>
+
+
+<!-- RIGHT PROFILE INFO -->
+
+<div class="profile-info">
+
+<div class="info-title">
+Account Information
+</div>
+
+<div class="info-grid">
+
+<div class="info-box">
+<strong>Email</strong>
+<span>{{ request.user.email }}</span>
+</div>
+
+<div class="info-box">
+<strong>User ID</strong>
+<span>{{ request.user.id }}</span>
+</div>
+
+<div class="info-box">
+<strong>Role</strong>
+<span>{{ request.user.role }}</span>
+</div>
+
+<div class="info-box">
+<strong>Joined Date</strong>
+<span>{{ request.user.date_joined }}</span>
+</div>
+
+</div>
+
+
+<!-- STATS -->
+
+<div class="stats">
+
+<div class="stat-box">
+<h3>12</h3>
+<p>Auctions Created</p>
+</div>
+
+<div class="stat-box">
+<h3>8</h3>
+<p>Bids Placed</p>
+</div>
+
+<div class="stat-box">
+<h3>3</h3>
+<p>Auctions Won</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

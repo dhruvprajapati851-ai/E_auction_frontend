@@ -1,0 +1,29 @@
+<h2>Auction Items</h2>
+
+{% for item in items %}
+
+<div style="border:1px solid #ccc; padding:10px; margin:10px; width:250px;">
+
+    <h3>{{ item.name }}</h3>
+
+    <img src="{{ item.image.url }}" width="200">
+
+    <p>{{ item.description }}</p>
+
+    <p>Starting Price: ₹{{ item.starting_price }}</p>
+
+    <a href="{% url 'bid_item' item.id %}">
+        <button>Place Bid</button>
+    </a>
+
+</div>
+
+{% for item in items %}
+
+<h3>{{ item.name }}</h3>
+<p>{{ item.description }}</p>
+<p>Price: {{ item.starting_price }}</p>
+
+<img src="{{ item.image.url }}" width="200">
+
+{% endfor %}

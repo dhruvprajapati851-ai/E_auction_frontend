@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Verify OTP</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+}
+
+/* LEFT SIDE */
+.left {
+    width: 50%;
+    background: linear-gradient(135deg, #6229c4, #4c1d95);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.left h1 {
+    font-size: 40px;
+}
+
+.left p {
+    opacity: 0.8;
+}
+
+/* RIGHT SIDE */
+.right {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0f172a;
+}
+
+/* CARD */
+.card {
+    width: 360px;
+    padding: 35px;
+    border-radius: 15px;
+    background: #111827;
+    box-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
+    color: white;
+    text-align: center;
+}
+
+/* OTP BOXES */
+.otp-boxes {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0;
+}
+
+.otp-boxes input {
+    width: 45px;
+    height: 50px;
+    text-align: center;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    background: #1f2937;
+    color: white;
+    outline: none;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(270deg, #7c3aed, #9333ea, #7c3aed);
+    background-size: 400% 400%;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    animation: gradientMove 4s ease infinite;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* MESSAGE */
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.success { color: #22c55e; }
+.error { color: #ef4444; }
+
+/* ANIMATION */
+@keyframes gradientMove {
+    0% { background-position: 0% }
+    50% { background-position: 100% }
+    100% { background-position: 0% }
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    .left { display: none; }
+    .right { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="left">
+    <div>
+        <h1>OTP Verification</h1>
+        <p>Enter the code sent to your email</p>
+    </div>
+</div>
+
+<div class="right">
+    <div class="card">
+        <h2>Verify OTP</h2>
+        <p>Check your email & enter code</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- OTP BOXES -->
+            <div class="otp-boxes">
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+                <input type="text" maxlength="1" required>
+            </div>
+
+            <!-- Hidden field for Django -->
+            <input type="hidden" name="otp" id="otp">
+
+            <button type="submit">Verify OTP ✅</button>
+        </form>
+
+        <!-- Messages -->
+        {% for message in messages %}
+        <p class="message {% if message.tags == 'success' %}success{% else %}error{% endif %}">
+            {{ message }}
+        </p>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+/* Auto move + collect OTP */
+const inputs = document.querySelectorAll(".otp-boxes input");
+const hiddenInput = document.getElementById("otp");
+
+inputs.forEach((input, index) => {
+    input.addEventListener("input", () => {
+        if (input.value.length === 1 && index < inputs.length - 1) {
+            inputs[index + 1].focus();
+        }
+        updateOTP();
+    });
+
+    input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && index > 0 && !input.value) {
+            inputs[index - 1].focus();
+        }
+    });
+});
+
+function updateOTP() {
+    let otp = "";
+    inputs.forEach(input => otp += input.value);
+    hiddenInput.value = otp;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<h2>Pay for Auction</h2>
+
+<button id="pay-btn">Pay Now</button>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+var options = {
+
+"key":"{{ razorpay_key }}",
+
+"amount":"{{ payment.amount }}",
+
+"currency":"INR",
+
+"name":"E-Auction",
+
+"order_id":"{{ payment.id }}",
+
+"handler": function (response){
+
+window.location.href="/payment-success/"
+
+}
+
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById('pay-btn').onclick = function(e){
+
+rzp.open();
+
+e.preventDefault();
+
+}
+
+</script>

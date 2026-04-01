@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - eAuction</title>
+</head>
+<body>
+    <h2>Welcome, {{ request.user.email }}</h2>
+    <p><a href="{% url 'logout' %}">Logout</a></p> 
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <p>Your dashboard content will go here (bids, posted auctions, etc.)</p>
+    <p>This is your dashboard. Your auctions and bids will appear here.</p>
+</body>
+</html>

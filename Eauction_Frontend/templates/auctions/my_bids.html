@@ -1,0 +1,11 @@
+<h2>My Bids</h2>
+
+{% for bid in bids %}
+    <div>
+        <h3>{{ bid.auction.title }}</h3>
+        <p>Bid Amount: ₹{{ bid.amount }}</p>
+        <p>Date: {{ bid.created_at }}</p>
+    </div>
+{% empty %}
+    <p>No bids yet</p>
+{% endfor %}

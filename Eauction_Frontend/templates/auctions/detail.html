@@ -1,0 +1,31 @@
+<h1>{{ item.title }}</h1>
+
+<img src="{{ item.image.url }}" width="300">
+
+<p>{{ item.description }}</p>
+
+<h2>Current Bid: ₹{{ item.current_bid }}</h2>
+
+<!-- 🔥 MESSAGE -->
+{% for message in messages %}
+    <p style="color: yellow;">{{ message }}</p>
+{% endfor %}
+
+{% if auction.is_active %}
+<form method="POST">
+    {% csrf_token %}
+    <input type="number" name="amount" placeholder="Enter bid">
+    <button type="submit">Bid</button>
+</form>
+{% else %}
+<h4>Auction Ended</h4>
+{% endif %}
+
+{% if winner %}
+<h2 style="color: green;">🏆 Winner: {{ winner.username }}</h2>
+{% endif %}
+
+<h3>Bid History</h3>
+{% for bid in bids %}
+    <p>{{ bid.user }} - ₹{{ bid.amount }}</p>
+{% endfor %}

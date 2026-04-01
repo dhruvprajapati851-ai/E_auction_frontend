@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+
+<style>
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 130px 20px;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #142648, #152c54);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 35px;
+    opacity: 0.9;
+}
+
+.hero .btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.hero .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Features Section */
+.features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 70px 20px;
+    background: #f8f9fc;
+    gap: 25px;
+}
+
+.feature-card {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 35px 25px;
+    margin: 10px;
+    text-align: center;
+    max-width: 280px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+    color: #0072ff;
+}
+
+.feature-card p {
+    color: #555;
+    font-size: 14px;
+}
+
+/* Featured Auctions Section */
+.featured-auctions {
+    padding: 70px 20px;
+    text-align: center;
+    background: #ffffff;
+}
+
+.featured-auctions h2 {
+    font-size: 38px;
+    margin-bottom: 40px;
+    color: #333;
+    font-weight: 700;
+}
+
+.auction-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.auction-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    max-width: 260px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.auction-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.auction-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.auction-card h4 {
+    margin: 0 0 8px 0;
+    color: #0072ff;
+    font-size: 18px;
+}
+
+.auction-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+.auction-card a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 18px;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.auction-card a:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    .features, .auction-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Welcome to E-Auction</h1>
+    <p>Buy and sell items through secure online bidding.</p>
+    <a href="/auction/" class="btn">Explore Auctions</a>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="feature-card">
+        <h3>Secure Bidding</h3>
+        <p>All bids are encrypted and secure, ensuring fair play for every user.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Fast Transactions</h3>
+        <p>Instant notifications and smooth checkout make selling and buying easy.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Trusted Platform</h3>
+        <p>Thousands of users trust E-Auction to buy and sell items online safely.</p>
+    </div>
+</section>
+
+<!-- Featured Auctions -->
+<section class="featured-auctions">
+    <h2>Featured Auctions</h2>
+    <div class="auction-grid">
+        {% for auction in auctions|slice:":6" %}
+        <div class="auction-card">
+            {% if auction.image %}
+            <img src="{{ auction.image.url }}" alt="{{ auction.title }}">
+            {% endif %}
+            <h4>{{ auction.title }}</h4>
+            <p>Starting Bid:₹{{ auction.starting_bid }}</p>
+            <a href="/auction/bid/{{ auction.id }}/">Place Bid</a>
+        </div>
+        {% empty %}
+        <p>No auctions available at the moment. Check back soon!</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}
